@@ -1,0 +1,528 @@
+:root {
+    --bg: #FAF8F5;
+    --surface: #FFFFFF;
+    --ink: #1A1816;
+    --muted: #6E6862;
+    --accent: #8C6D46;
+    --border: #E6E0D6;
+    --pyramid-bg: #F4EFE8;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* --- Header & Navigation --- */
+header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250, 248, 245, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 18px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--ink);
+}
+
+.bag-btn {
+    background: transparent;
+    border: 1px solid var(--ink);
+    color: var(--ink);
+    padding: 8px 18px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.78rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+.bag-btn:hover {
+    background: var(--ink);
+    color: var(--surface);
+}
+
+/* --- Hero Banner --- */
+.hero {
+    text-align: center;
+    padding: 70px 20px 50px;
+    max-width: 720px;
+    margin: 0 auto;
+}
+
+.hero-subtitle {
+    font-size: 0.75rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 400;
+    line-height: 1.15;
+    margin-bottom: 16px;
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 0.92rem;
+    font-weight: 300;
+}
+
+/* --- Interactive Search & Filter Bar --- */
+.controls {
+    max-width: 1200px;
+    margin: 0 auto 40px;
+    padding: 0 5%;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.search-box {
+    flex: 1;
+    min-width: 260px;
+    max-width: 400px;
+    position: relative;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 12px 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: var(--ink);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.search-box input:focus {
+    border-color: var(--accent);
+}
+
+.note-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 7px 14px;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--muted);
+}
+
+.pill.active, .pill:hover {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+}
+
+/* --- Catalog Grid --- */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+    gap: 36px;
+    max-width: 1200px;
+    margin: 0 auto 80px;
+    padding: 0 5%;
+}
+
+.status-msg {
+    grid-column: 1 / -1;
+    text-align: center;
+    color: var(--muted);
+}
+
+.card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(26, 24, 22, 0.06);
+}
+
+.card-img-wrap {
+    width: 100%;
+    height: 310px;
+    background: var(--pyramid-bg);
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+}
+
+.card-img-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover .card-img-wrap img {
+    transform: scale(1.04);
+}
+
+.quick-view-tag {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 5px 10px;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    opacity: 0;
+    transition: opacity 0.25s;
+}
+
+.card:hover .quick-view-tag {
+    opacity: 1;
+}
+
+.card-body {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 4px;
+}
+
+.card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.55rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.card-price {
+    font-weight: 500;
+    font-size: 0.95rem;
+    color: var(--accent);
+}
+
+.card-size {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.mini-pyramid {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 12px 0;
+    margin-bottom: 16px;
+    font-size: 0.8rem;
+    color: var(--muted);
+}
+
+.mini-pyramid div {
+    margin-bottom: 4px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.mini-pyramid strong {
+    color: var(--ink);
+    font-weight: 500;
+    text-transform: uppercase;
+    font-size: 0.7rem;
+    letter-spacing: 1px;
+    display: inline-block;
+    width: 52px;
+}
+
+.card-actions {
+    margin-top: auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.btn-outline, .btn-solid {
+    padding: 11px 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--ink);
+}
+
+.btn-outline:hover {
+    border-color: var(--ink);
+}
+
+.btn-solid {
+    background: var(--ink);
+    border: 1px solid var(--ink);
+    color: var(--surface);
+}
+
+.btn-solid:hover {
+    background: var(--accent);
+    border-color: var(--accent);
+}
+
+.full-width {
+    width: 100%;
+    padding: 14px;
+}
+
+/* --- Modal (Scent Pyramid Deep-Dive) --- */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 24, 22, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    padding: 20px;
+}
+
+.modal-backdrop.open { display: flex; }
+
+.modal {
+    background: var(--surface);
+    max-width: 820px;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+}
+
+@media (max-width: 700px) {
+    .modal { grid-template-columns: 1fr; }
+}
+
+.modal-img {
+    background: var(--pyramid-bg);
+    min-height: 320px;
+}
+
+.modal-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.modal-content {
+    padding: 36px;
+}
+
+.modal-heading {
+    font-size: 2rem;
+    margin-bottom: 4px;
+    cursor: default;
+}
+
+.modal-price-tag {
+    font-size: 1.1rem;
+    margin-bottom: 16px;
+}
+
+.modal-description {
+    font-size: 0.9rem;
+    color: var(--muted);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: var(--ink);
+}
+
+.pyramid-box {
+    background: var(--pyramid-bg);
+    padding: 18px;
+    margin: 20px 0;
+    text-align: center;
+}
+
+.pyramid-tier {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.pyramid-tier:last-child { border-bottom: none; }
+
+.tier-label {
+    font-size: 0.68rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 2px;
+}
+
+.tier-notes {
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+/* --- Slide-out Bag Drawer --- */
+.drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(26, 24, 22, 0.45);
+    display: none;
+    justify-content: flex-end;
+    z-index: 110;
+}
+
+.drawer-backdrop.open { display: flex; }
+
+.drawer {
+    background: var(--surface);
+    width: 100%;
+    max-width: 400px;
+    height: 100%;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.drawer-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 15px;
+    margin-bottom: 20px;
+}
+
+.drawer-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+}
+
+.drawer-close {
+    background: none;
+    border: none;
+    font-size: 1.4rem;
+    cursor: pointer;
+}
+
+.drawer-items {
+    flex: 1;
+    overflow-y: auto;
+}
+
+.empty-msg {
+    color: var(--muted);
+    font-size: 0.88rem;
+}
+
+.bag-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+}
+
+.bag-item-name {
+    font-weight: 500;
+}
+
+.bag-item-meta {
+    font-size: 0.78rem;
+    color: var(--muted);
+}
+
+.remove-item {
+    background: none;
+    border: none;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.75rem;
+    text-decoration: underline;
+}
+
+.drawer-footer {
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+}
+
+.drawer-note {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.copy-feedback {
+    text-align: center;
+    font-size: 0.78rem;
+    color: var(--accent);
+    margin-top: 8px;
+}
+
+footer {
+    text-align: center;
+    padding: 40px 20px;
+    border-top: 1px solid var(--border);
+    font-size: 0.78rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+}

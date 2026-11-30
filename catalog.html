@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WIEL</title>
+    <link rel="preconnect" href="https://googleapis.com">
+    <link rel="preconnect" href="https://gstatic.com" crossorigin>
+    <link href="https://googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="brand">WIEL</div>
+        <button class="bag-btn" onclick="toggleDrawer(true)">Selection (<span id="bag-count">0</span>)</button>
+    </header>
+
+    <section class="hero">
+        <div class="hero-subtitle">Artisanal Perfumery</div>
+        <h1>Scents Crafted to Linger</h1>
+        <p>Explore the WIEL olfactory wardrobe. Filter by raw botanical notes or inspect the full scent pyramid of each composition.</p>
+    </section>
+
+    <section class="controls">
+        <div class="search-box">
+            <input type="text" id="search-input" placeholder="Search by name or note (e.g., Oud, Rose, Bergamot)..." oninput="filterCatalog()">
+        </div>
+        <div class="note-pills" id="note-pills">
+            <button class="pill active" onclick="setQuickFilter('all', this)">All Scents</button>
+            <button class="pill" onclick="setQuickFilter('oud', this)">Oud & Woody</button>
+            <button class="pill" onclick="setQuickFilter('rose', this)">Floral</button>
+            <button class="pill" onclick="setQuickFilter('bergamot', this)">Citrus & Fresh</button>
+            <button class="pill" onclick="setQuickFilter('vanilla', this)">Amber & Sweet</button>
+        </div>
+    </section>
+
+    <main class="grid" id="catalog-grid">
+        <p class="status-msg">Curating the WIEL collection...</p>
+    </main>
+
+    <!-- Scent Pyramid Deep-Dive Modal -->
+    <div class="modal-backdrop" id="detail-modal" onclick="closeModalOnBackdrop(event)">
+        <div class="modal">
+            <button class="modal-close" onclick="closeModal()">&times;</button>
+            <div class="modal-img" id="modal-img"></div>
+            <div class="modal-content">
+                <div class="hero-subtitle" id="modal-size"></div>
+                <h2 class="card-title modal-heading" id="modal-title"></h2>
+                <div class="card-price modal-price-tag" id="modal-price"></div>
+                <p id="modal-desc" class="modal-description"></p>
+
+                <div class="pyramid-box">
+                    <div class="pyramid-tier">
+                        <span class="tier-label">Top Notes &bull; The Opening</span>
+                        <strong id="modal-top" class="tier-notes"></strong>
+                    </div>
+                    <div class="pyramid-tier">
+                        <span class="tier-label">Heart Notes &bull; The Character</span>
+                        <strong id="modal-heart" class="tier-notes"></strong>
+                    </div>
+                    <div class="pyramid-tier">
+                        <span class="tier-label">Base Notes &bull; The Dry Down</span>
+                        <strong id="modal-base" class="tier-notes"></strong>
+                    </div>
+                </div>
+
+                <button class="btn-solid full-width" id="modal-add-btn">Add to Selection</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide-out Selection Drawer -->
+    <div class="drawer-backdrop" id="bag-drawer" onclick="closeDrawerOnBackdrop(event)">
+        <div class="drawer">
+            <div class="drawer-header">
+                <h3 class="drawer-title">Your WIEL Selection</h3>
+                <button onclick="toggleDrawer(false)" class="drawer-close">&times;</button>
+            </div>
+            <div class="drawer-items" id="drawer-items">
+                <p class="empty-msg">Your selection is currently empty.</p>
+            </div>
+            <div class="drawer-footer">
+                <p class="drawer-note">
+                    Clicking below copies your scent selection and opens our Facebook Messenger so you can paste &amp; send your order.
+                </p>
+                <button class="btn-solid full-width" onclick="orderViaMessenger()">Send via Messenger</button>
+                <button class="btn-outline full-width" style="margin-top: 8px;" onclick="copyOrderList()">Copy List Only</button>
+                <div id="copy-feedback" class="copy-feedback"></div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        &copy; 2026 WIEL Parfums &bull; All Rights Reserved
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
